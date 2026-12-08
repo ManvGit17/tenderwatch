@@ -1,0 +1,385 @@
+{
+  "id": "twIngest00000001",
+  "name": "TenderWatch: ingest new DNCP releases",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      },
+      "name": "Daily registry check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "tw-daily-registry-check"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api-live:8000/live/jobs",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{ \"kind\": \"check\" }"
+      },
+      "name": "Start check job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "tw-start-check-job"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tenderwatch-backfill",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Backfill webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "tw-backfill-webhook",
+      "webhookId": "tenderwatch-backfill"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api-live:8000/live/jobs",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ kind: \"backfill\", year: Number($json.body.year) }) }}"
+      },
+      "name": "Start backfill job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        200
+      ],
+      "id": "tw-start-backfill-job"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "job",
+              "name": "job_id",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Job id",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        100
+      ],
+      "id": "tw-job-id"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "name": "Wait 30s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        100
+      ],
+      "id": "tw-wait-30s",
+      "webhookId": "tw-wait-30s"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://api-live:8000/live/jobs/{{ $('Job id').item.json.job_id }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Job status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        100
+      ],
+      "id": "tw-job-status"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "queued",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "name": "Still running",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        100
+      ],
+      "id": "tw-still-running"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "done",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "name": "Done",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        200
+      ],
+      "id": "tw-done"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "twReview00000001",
+          "mode": "id"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "name": "Send review cards",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        100
+      ],
+      "id": "tw-send-review-cards"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=TenderWatch ingest job {{ $json.id }} failed at step {{ $json.step }}: {{ $json.error }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "name": "Tell about failure",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        300
+      ],
+      "id": "tw-tell-about-failure",
+      "credentials": {
+        "telegramApi": {
+          "id": "__TW_TELEGRAM_CREDENTIAL_ID__",
+          "name": "TenderWatch Telegram"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily registry check": {
+      "main": [
+        [
+          {
+            "node": "Start check job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start check job": {
+      "main": [
+        [
+          {
+            "node": "Job id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backfill webhook": {
+      "main": [
+        [
+          {
+            "node": "Start backfill job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start backfill job": {
+      "main": [
+        [
+          {
+            "node": "Job id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job id": {
+      "main": [
+        [
+          {
+            "node": "Wait 30s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 30s": {
+      "main": [
+        [
+          {
+            "node": "Job status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job status": {
+      "main": [
+        [
+          {
+            "node": "Still running",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still running": {
+      "main": [
+        [
+          {
+            "node": "Wait 30s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Done": {
+      "main": [
+        [
+          {
+            "node": "Send review cards",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tell about failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "versionId": "twIngest00000001-v1"
+}

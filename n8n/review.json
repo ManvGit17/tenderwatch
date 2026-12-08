@@ -1,0 +1,125 @@
+{
+  "id": "twReview00000001",
+  "name": "TenderWatch: send review cards",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "name": "When called by ingest",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "tw-when-called-by-ingest"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://api-live:8000/live/cards/batch?limit=5",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Pending cards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "tw-pending-cards"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "name": "Send card",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "tw-send-card",
+      "credentials": {
+        "telegramApi": {
+          "id": "__TW_TELEGRAM_CREDENTIAL_ID__",
+          "name": "TenderWatch Telegram"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://api-live:8000/live/cards/{{ $('Pending cards').item.json.id }}/sent",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Mark sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "tw-mark-sent"
+    }
+  ],
+  "connections": {
+    "When called by ingest": {
+      "main": [
+        [
+          {
+            "node": "Pending cards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pending cards": {
+      "main": [
+        [
+          {
+            "node": "Send card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send card": {
+      "main": [
+        [
+          {
+            "node": "Mark sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "versionId": "twReview00000001-v1"
+}
