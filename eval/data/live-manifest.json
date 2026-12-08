@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "key": "dncp-ocds-2025",
+      "url": "https://data.open-contracting.org/en/publication/63/download?name=2025.jsonl.gz",
+      "local_path": "data/live/dncp-ocds-2025.jsonl.gz",
+      "sha256": "d9d20c0fb1392c7594ae7efcee05dc80d7c9b3df992e17d29178e6b15e10c4d2",
+      "bytes": 181731353,
+      "retrieved_at": "2026-12-07T18:17:27+00:00",
+      "publisher": "Dirección Nacional de Contrataciones Públicas (DNCP), Paraguay",
+      "licence": "CC-BY-4.0",
+      "notes": "Live pipeline download (ADR 0012); OCDS compiled releases via the OCP Data Registry. Not part of the evaluated snapshot."
+    },
+    {
+      "key": "dncp-ocds-2026",
+      "url": "https://data.open-contracting.org/en/publication/63/download?name=2026.jsonl.gz",
+      "local_path": "data/live/dncp-ocds-2026.jsonl.gz",
+      "sha256": "b939ec8c9a5d97c7ccc5dae2042a3daf5177e96a65a5d759f2d7d765efa0a67d",
+      "bytes": 106514632,
+      "retrieved_at": "2026-12-07T18:18:37+00:00",
+      "publisher": "Dirección Nacional de Contrataciones Públicas (DNCP), Paraguay",
+      "licence": "CC-BY-4.0",
+      "notes": "Live pipeline download (ADR 0012); OCDS compiled releases via the OCP Data Registry. Not part of the evaluated snapshot."
+    }
+  ]
+}
