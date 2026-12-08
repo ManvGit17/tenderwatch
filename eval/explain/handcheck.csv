@@ -1,0 +1,21 @@
+key,unit_kind,cites_correctly,hedged,faithful,notes,labelled_by
+6ef5b5fc887a,tender,yes,yes,yes,,Manit
+506261224f7d,tender,yes,yes,yes,,Manit
+8b44847157f9,tender,yes,yes,yes,only point repeats the summary and adds no evidence detail,Manit
+5da6c4d67f4c,tender,yes,yes,no,G03 innocent explanation merges two alternatives into one claim ('weaker and keeps trying while related firms bid openly'),Manit
+eac1a2e5e00d,tender,yes,yes,yes,only point repeats the summary and adds no evidence detail,Manit
+09959309dc74,tender,yes,yes,yes,,Manit
+3a0b71339e56,tender,yes,yes,no,same packet and text as 5da6c4d67f4c: G03 alternatives merged into one claim,Manit
+50a96318c9c1,tender,yes,yes,yes,,Manit
+66eaa47de5a0,tender,yes,yes,yes,,Manit
+f5432ee0b8e7,tender,yes,yes,yes,'14.7 days shorter than the 5th percentile' reads oddly because both round to 14.7; correct,Manit
+d9ab19844b10,supplier,yes,yes,yes,points drop the 'n of 6' counts but claim nothing false,Manit
+8e7104726609,supplier,yes,yes,no,calls a high-tier score 'low' and the shrunk mean 'reduced'; T09 fired on 7 of 10 but text says the supplier holds half the buyer's tenders,Manit
+bca7735383cd,supplier,yes,yes,no,adds 'a pattern of repeated participation' which the evidence does not say,Manit
+bb59e586d330,supplier,yes,yes,no,T09 fired on 12 of 22 but text says the supplier holds half the buyer's tenders; 'pattern of risk exposure' is added,Manit
+deef047a67d3,supplier,yes,yes,yes,,Manit
+61daf0bb1904,supplier,yes,yes,yes,,Manit
+ab2165eec7d7,supplier,yes,yes,yes,,Manit
+d9aa174306ca,supplier,yes,yes,yes,,Manit
+62e10a3db229,supplier,yes,yes,yes,T04 point drops 'on 2 of 3' and reads as if it applied to every tender; borderline,Manit
+e690c938882e,supplier,yes,yes,yes,,Manit
