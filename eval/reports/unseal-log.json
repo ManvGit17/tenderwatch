@@ -1,0 +1,68 @@
+[
+ {
+  "time": "2026-12-07T12:58:47+00:00",
+  "source_tree": "1b967e46c2e45989",
+  "weights_hash": "28658b6f5bf02394",
+  "fingerprints": {
+   "tender_scores": "70eb9181c13793d2",
+   "entity_scores": "696a512ada5c3ec6",
+   "score_weights": "8dc039a1f3aa7243"
+  },
+  "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+ },
+ {
+  "time": "2026-12-07T13:01:30+00:00",
+  "source_tree": "1b967e46c2e45989",
+  "weights_hash": "28658b6f5bf02394",
+  "fingerprints": {
+   "tender_scores": "70eb9181c13793d2",
+   "entity_scores": "696a512ada5c3ec6",
+   "score_weights": "8dc039a1f3aa7243"
+  },
+  "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+ },
+ {
+  "time": "2026-12-07T13:04:01+00:00",
+  "source_tree": "f4adcc4d01a8982a",
+  "weights_hash": "28658b6f5bf02394",
+  "fingerprints": {
+   "tender_scores": "70eb9181c13793d2",
+   "entity_scores": "696a512ada5c3ec6",
+   "score_weights": "8dc039a1f3aa7243"
+  },
+  "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+ },
+ {
+  "time": "2026-12-07T13:06:41+00:00",
+  "source_tree": "f9ca57baa76419e8",
+  "weights_hash": "28658b6f5bf02394",
+  "fingerprints": {
+   "tender_scores": "70eb9181c13793d2",
+   "entity_scores": "696a512ada5c3ec6",
+   "score_weights": "8dc039a1f3aa7243"
+  },
+  "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+ },
+ {
+  "time": "2026-12-07T13:09:25+00:00",
+  "source_tree": "f9ca57baa76419e8",
+  "weights_hash": "28658b6f5bf02394",
+  "fingerprints": {
+   "tender_scores": "70eb9181c13793d2",
+   "entity_scores": "696a512ada5c3ec6",
+   "score_weights": "8dc039a1f3aa7243"
+  },
+  "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+ },
+ {
+  "time": "2026-12-07T13:11:53+00:00",
+  "source_tree": "f9ca57baa76419e8",
+  "weights_hash": "28658b6f5bf02394",
+  "fingerprints": {
+   "tender_scores": "70eb9181c13793d2",
+   "entity_scores": "696a512ada5c3ec6",
+   "score_weights": "8dc039a1f3aa7243"
+  },
+  "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+ }
+]

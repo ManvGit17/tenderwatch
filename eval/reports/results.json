@@ -1,0 +1,1576 @@
+{
+ "protocol": "docs/adr/0009-evaluation-protocol.md",
+ "command": "make eval",
+ "provenance": {
+  "source_tree": "f9ca57baa76419e8",
+  "dataset_sha256": "9884f54dee5dd1dc2caef961d9d562ccf61542a6379c09a026a5bcdb90011ebd",
+  "sanctions_sha256": "7b6e6f7b5bcb23aca329a08c9963e36e34d5def2a672a05ecbe2872443d11377",
+  "complaints_sha256": "8e1ba25ef137ce09aee7ec2db5fb2fece5d5a17987b097a555af7a42f4fb6c96",
+  "tools": {
+   "python": "3.12.16",
+   "scikit-learn": "1.9.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "networkx": "3.7",
+   "sqlalchemy": "2.1.10",
+   "rapidfuzz": "3.14.7"
+  },
+  "fingerprints": {
+   "tender_graph_flags": "1313e7ef92d037b9",
+   "score_weights": "8dc039a1f3aa7243",
+   "tender_scores": "70eb9181c13793d2",
+   "entity_scores": "696a512ada5c3ec6"
+  },
+  "weights_hash": "28658b6f5bf02394",
+  "bootstrap": {
+   "draws": 1000,
+   "seed": 20261210,
+   "cluster": "winning entity"
+  }
+ },
+ "unseal": {
+  "reads": 6,
+  "first": {
+   "time": "2026-12-07T12:58:47+00:00",
+   "source_tree": "1b967e46c2e45989",
+   "weights_hash": "28658b6f5bf02394",
+   "fingerprints": {
+    "tender_scores": "70eb9181c13793d2",
+    "entity_scores": "696a512ada5c3ec6",
+    "score_weights": "8dc039a1f3aa7243"
+   },
+   "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+  },
+  "latest": {
+   "time": "2026-12-07T13:11:53+00:00",
+   "source_tree": "f9ca57baa76419e8",
+   "weights_hash": "28658b6f5bf02394",
+   "fingerprints": {
+    "tender_scores": "70eb9181c13793d2",
+    "entity_scores": "696a512ada5c3ec6",
+    "score_weights": "8dc039a1f3aa7243"
+   },
+   "adr_sha256": "c05a42cf342b673255b4f59dd13209c65ec68fbebab5267ef10a4e984736c7bd"
+  },
+  "clean": true
+ },
+ "entity": {
+  "n": 2047,
+  "positives": 61,
+  "positive_clusters": 61,
+  "base_rate": 0.0298,
+  "scores": {
+   "rules": {
+    "auc": {
+     "value": 0.416914,
+     "lo": 0.347425,
+     "hi": 0.484713
+    },
+    "pr_auc": {
+     "value": 0.02453,
+     "lo": 0.018368,
+     "hi": 0.035079
+    },
+    "precision_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "lift_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "precision_at_5": {
+     "value": 0.019417,
+     "lo": 0.0,
+     "hi": 0.048544
+    },
+    "recall_at_5": {
+     "value": 0.032787,
+     "lo": 0.0,
+     "hi": 0.086957
+    },
+    "lift_at_5": {
+     "value": 0.6516,
+     "lo": 0.0,
+     "hi": 1.728155
+    },
+    "precision_at_10": {
+     "value": 0.019512,
+     "lo": 0.0,
+     "hi": 0.039024
+    },
+    "recall_at_10": {
+     "value": 0.065574,
+     "lo": 0.0,
+     "hi": 0.129047
+    },
+    "lift_at_10": {
+     "value": 0.654778,
+     "lo": 0.0,
+     "hi": 1.288583
+    }
+   },
+   "anomaly": {
+    "auc": {
+     "value": 0.695099,
+     "lo": 0.634297,
+     "hi": 0.753143
+    },
+    "pr_auc": {
+     "value": 0.101623,
+     "lo": 0.049158,
+     "hi": 0.173417
+    },
+    "precision_at_1": {
+     "value": 0.142857,
+     "lo": 0.0,
+     "hi": 0.333333
+    },
+    "recall_at_1": {
+     "value": 0.04918,
+     "lo": 0.0,
+     "hi": 0.113246
+    },
+    "lift_at_1": {
+     "value": 4.793911,
+     "lo": 0.0,
+     "hi": 11.038809
+    },
+    "precision_at_5": {
+     "value": 0.097087,
+     "lo": 0.038835,
+     "hi": 0.15534
+    },
+    "recall_at_5": {
+     "value": 0.163934,
+     "lo": 0.078125,
+     "hi": 0.256789
+    },
+    "lift_at_5": {
+     "value": 3.257998,
+     "lo": 1.55264,
+     "hi": 5.103379
+    },
+    "precision_at_10": {
+     "value": 0.068071,
+     "lo": 0.034146,
+     "hi": 0.107317
+    },
+    "recall_at_10": {
+     "value": 0.228763,
+     "lo": 0.130415,
+     "hi": 0.34375
+    },
+    "lift_at_10": {
+     "value": 2.284283,
+     "lo": 1.302238,
+     "hi": 3.43247
+    }
+   },
+   "equal_weight": {
+    "auc": {
+     "value": 0.395931,
+     "lo": 0.327327,
+     "hi": 0.466405
+    },
+    "pr_auc": {
+     "value": 0.023986,
+     "lo": 0.018025,
+     "hi": 0.033227
+    },
+    "precision_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "lift_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "precision_at_5": {
+     "value": 0.014563,
+     "lo": 0.0,
+     "hi": 0.038835
+    },
+    "recall_at_5": {
+     "value": 0.02459,
+     "lo": 0.0,
+     "hi": 0.069027
+    },
+    "lift_at_5": {
+     "value": 0.4887,
+     "lo": 0.0,
+     "hi": 1.37183
+    },
+    "precision_at_10": {
+     "value": 0.032262,
+     "lo": 0.009756,
+     "hi": 0.055523
+    },
+    "recall_at_10": {
+     "value": 0.10842,
+     "lo": 0.035714,
+     "hi": 0.185046
+    },
+    "lift_at_10": {
+     "value": 1.082616,
+     "lo": 0.35662,
+     "hi": 1.847755
+    }
+   },
+   "tier_only": {
+    "auc": {
+     "value": 0.351122,
+     "lo": 0.291219,
+     "hi": 0.412823
+    },
+    "pr_auc": {
+     "value": 0.021398,
+     "lo": 0.016534,
+     "hi": 0.029437
+    },
+    "precision_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "lift_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "precision_at_5": {
+     "value": 0.009709,
+     "lo": 0.0,
+     "hi": 0.029126
+    },
+    "recall_at_5": {
+     "value": 0.016393,
+     "lo": 0.0,
+     "hi": 0.051747
+    },
+    "lift_at_5": {
+     "value": 0.3258,
+     "lo": 0.0,
+     "hi": 1.028405
+    },
+    "precision_at_10": {
+     "value": 0.009756,
+     "lo": 0.0,
+     "hi": 0.02439
+    },
+    "recall_at_10": {
+     "value": 0.032787,
+     "lo": 0.0,
+     "hi": 0.073543
+    },
+    "lift_at_10": {
+     "value": 0.327389,
+     "lo": 0.0,
+     "hi": 0.734354
+    }
+   },
+   "single_bidder": {
+    "auc": {
+     "value": 0.312891,
+     "lo": 0.243002,
+     "hi": 0.385197
+    },
+    "pr_auc": {
+     "value": 0.020498,
+     "lo": 0.015839,
+     "hi": 0.02819
+    },
+    "precision_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "lift_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "precision_at_5": {
+     "value": 0.014342,
+     "lo": 0.0,
+     "hi": 0.042221
+    },
+    "recall_at_5": {
+     "value": 0.024218,
+     "lo": 0.0,
+     "hi": 0.068306
+    },
+    "lift_at_5": {
+     "value": 0.481295,
+     "lo": 0.0,
+     "hi": 1.357494
+    },
+    "precision_at_10": {
+     "value": 0.014634,
+     "lo": 0.0,
+     "hi": 0.034146
+    },
+    "recall_at_10": {
+     "value": 0.04918,
+     "lo": 0.0,
+     "hi": 0.114297
+    },
+    "lift_at_10": {
+     "value": 0.491084,
+     "lo": 0.0,
+     "hi": 1.141302
+    }
+   },
+   "exposure": {
+    "auc": {
+     "value": 0.697753,
+     "lo": 0.62759,
+     "hi": 0.759191
+    },
+    "pr_auc": {
+     "value": 0.059003,
+     "lo": 0.040515,
+     "hi": 0.089806
+    },
+    "precision_at_1": {
+     "value": 0.095238,
+     "lo": 0.0,
+     "hi": 0.238095
+    },
+    "recall_at_1": {
+     "value": 0.032787,
+     "lo": 0.0,
+     "hi": 0.079385
+    },
+    "lift_at_1": {
+     "value": 3.195941,
+     "lo": 0.0,
+     "hi": 7.738164
+    },
+    "precision_at_5": {
+     "value": 0.080906,
+     "lo": 0.030139,
+     "hi": 0.13401
+    },
+    "recall_at_5": {
+     "value": 0.136612,
+     "lo": 0.057665,
+     "hi": 0.227305
+    },
+    "lift_at_5": {
+     "value": 2.714998,
+     "lo": 1.146024,
+     "hi": 4.517415
+    },
+    "precision_at_10": {
+     "value": 0.078336,
+     "lo": 0.043902,
+     "hi": 0.113215
+    },
+    "recall_at_10": {
+     "value": 0.263259,
+     "lo": 0.15282,
+     "hi": 0.369248
+    },
+    "lift_at_10": {
+     "value": 2.628741,
+     "lo": 1.525959,
+     "hi": 3.687073
+    }
+   }
+  },
+  "paired": {
+   "rules - single_bidder": {
+    "pr_auc": {
+     "value": 0.004032,
+     "lo": -0.001074,
+     "hi": 0.011032
+    },
+    "lift_at_10": {
+     "value": 0.163695,
+     "lo": -0.614484,
+     "hi": 0.921797
+    }
+   },
+   "rules - equal_weight": {
+    "pr_auc": {
+     "value": 0.000544,
+     "lo": -0.003919,
+     "hi": 0.005773
+    },
+    "lift_at_10": {
+     "value": -0.427838,
+     "lo": -1.248434,
+     "hi": 0.404881
+    }
+   },
+   "anomaly - single_bidder": {
+    "pr_auc": {
+     "value": 0.081126,
+     "lo": 0.02917,
+     "hi": 0.152453
+    },
+    "lift_at_10": {
+     "value": 1.793199,
+     "lo": 0.650301,
+     "hi": 3.051166
+    }
+   },
+   "anomaly - exposure": {
+    "pr_auc": {
+     "value": 0.042621,
+     "lo": -0.016305,
+     "hi": 0.11086
+    },
+    "lift_at_10": {
+     "value": -0.344459,
+     "lo": -1.602323,
+     "hi": 1.0075
+    }
+   }
+  }
+ },
+ "tender": {
+  "n": 5447,
+  "positives": 328,
+  "positive_clusters": 62,
+  "base_rate": 0.060217,
+  "scores": {
+   "rules": {
+    "auc": {
+     "value": 0.41921,
+     "lo": 0.374956,
+     "hi": 0.463386
+    },
+    "pr_auc": {
+     "value": 0.053537,
+     "lo": 0.031831,
+     "hi": 0.081496
+    },
+    "precision_at_1": {
+     "value": 0.054545,
+     "lo": 0.0,
+     "hi": 0.12963
+    },
+    "recall_at_1": {
+     "value": 0.009146,
+     "lo": 0.0,
+     "hi": 0.020759
+    },
+    "lift_at_1": {
+     "value": 0.90582,
+     "lo": 0.0,
+     "hi": 2.045445
+    },
+    "precision_at_5": {
+     "value": 0.047619,
+     "lo": 0.011908,
+     "hi": 0.101412
+    },
+    "recall_at_5": {
+     "value": 0.039634,
+     "lo": 0.013986,
+     "hi": 0.069968
+    },
+    "lift_at_5": {
+     "value": 0.790796,
+     "lo": 0.279402,
+     "hi": 1.396122
+    },
+    "precision_at_10": {
+     "value": 0.040389,
+     "lo": 0.016161,
+     "hi": 0.071046
+    },
+    "recall_at_10": {
+     "value": 0.067109,
+     "lo": 0.034961,
+     "hi": 0.099015
+    },
+    "lift_at_10": {
+     "value": 0.670725,
+     "lo": 0.349599,
+     "hi": 0.989432
+    }
+   },
+   "anomaly": {
+    "auc": {
+     "value": 0.489656,
+     "lo": 0.437014,
+     "hi": 0.535491
+    },
+    "pr_auc": {
+     "value": 0.055298,
+     "lo": 0.033233,
+     "hi": 0.08277
+    },
+    "precision_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.070207
+    },
+    "recall_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.010935
+    },
+    "lift_at_1": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 1.081544
+    },
+    "precision_at_5": {
+     "value": 0.025641,
+     "lo": 0.007194,
+     "hi": 0.044781
+    },
+    "recall_at_5": {
+     "value": 0.021341,
+     "lo": 0.006308,
+     "hi": 0.035197
+    },
+    "lift_at_5": {
+     "value": 0.425813,
+     "lo": 0.125998,
+     "hi": 0.701556
+    },
+    "precision_at_10": {
+     "value": 0.031193,
+     "lo": 0.012506,
+     "hi": 0.055566
+    },
+    "recall_at_10": {
+     "value": 0.051829,
+     "lo": 0.02611,
+     "hi": 0.08512
+    },
+    "lift_at_10": {
+     "value": 0.518007,
+     "lo": 0.260671,
+     "hi": 0.850733
+    }
+   },
+   "equal_weight": {
+    "auc": {
+     "value": 0.425535,
+     "lo": 0.391705,
+     "hi": 0.458111
+    },
+    "pr_auc": {
+     "value": 0.0531,
+     "lo": 0.031983,
+     "hi": 0.077352
+    },
+    "precision_at_1": {
+     "value": 0.019798,
+     "lo": 0.0,
+     "hi": 0.051361
+    },
+    "recall_at_1": {
+     "value": 0.00332,
+     "lo": 0.0,
+     "hi": 0.007732
+    },
+    "lift_at_1": {
+     "value": 0.328779,
+     "lo": 0.0,
+     "hi": 0.770153
+    },
+    "precision_at_5": {
+     "value": 0.031879,
+     "lo": 0.015923,
+     "hi": 0.05243
+    },
+    "recall_at_5": {
+     "value": 0.026533,
+     "lo": 0.018049,
+     "hi": 0.03501
+    },
+    "lift_at_5": {
+     "value": 0.529405,
+     "lo": 0.360962,
+     "hi": 0.699936
+    },
+    "precision_at_10": {
+     "value": 0.034869,
+     "lo": 0.018361,
+     "hi": 0.056069
+    },
+    "recall_at_10": {
+     "value": 0.057938,
+     "lo": 0.04135,
+     "hi": 0.074556
+    },
+    "lift_at_10": {
+     "value": 0.579058,
+     "lo": 0.41349,
+     "hi": 0.744765
+    }
+   },
+   "tier_only": {
+    "auc": {
+     "value": 0.398456,
+     "lo": 0.366048,
+     "hi": 0.4322
+    },
+    "pr_auc": {
+     "value": 0.049862,
+     "lo": 0.030876,
+     "hi": 0.07274
+    },
+    "precision_at_1": {
+     "value": 0.030056,
+     "lo": 0.0,
+     "hi": 0.077077
+    },
+    "recall_at_1": {
+     "value": 0.00504,
+     "lo": 0.0,
+     "hi": 0.012104
+    },
+    "lift_at_1": {
+     "value": 0.499126,
+     "lo": 0.0,
+     "hi": 1.188668
+    },
+    "precision_at_5": {
+     "value": 0.026922,
+     "lo": 0.008489,
+     "hi": 0.050214
+    },
+    "recall_at_5": {
+     "value": 0.022408,
+     "lo": 0.008017,
+     "hi": 0.040692
+    },
+    "lift_at_5": {
+     "value": 0.447092,
+     "lo": 0.160135,
+     "hi": 0.811851
+    },
+    "precision_at_10": {
+     "value": 0.032185,
+     "lo": 0.014834,
+     "hi": 0.054124
+    },
+    "recall_at_10": {
+     "value": 0.053478,
+     "lo": 0.033055,
+     "hi": 0.075188
+    },
+    "lift_at_10": {
+     "value": 0.534482,
+     "lo": 0.33029,
+     "hi": 0.751876
+    }
+   },
+   "single_bidder": {
+    "auc": {
+     "value": 0.399134,
+     "lo": 0.372837,
+     "hi": 0.432108
+    },
+    "pr_auc": {
+     "value": 0.055128,
+     "lo": 0.033899,
+     "hi": 0.079443
+    },
+    "precision_at_1": {
+     "value": 0.026838,
+     "lo": 0.014115,
+     "hi": 0.041184
+    },
+    "recall_at_1": {
+     "value": 0.0045,
+     "lo": 0.003139,
+     "hi": 0.00621
+    },
+    "lift_at_1": {
+     "value": 0.445698,
+     "lo": 0.310608,
+     "hi": 0.614235
+    },
+    "precision_at_5": {
+     "value": 0.026838,
+     "lo": 0.014115,
+     "hi": 0.041184
+    },
+    "recall_at_5": {
+     "value": 0.022338,
+     "lo": 0.015559,
+     "hi": 0.030819
+    },
+    "lift_at_5": {
+     "value": 0.445698,
+     "lo": 0.310608,
+     "hi": 0.614235
+    },
+    "precision_at_10": {
+     "value": 0.026838,
+     "lo": 0.014115,
+     "hi": 0.041184
+    },
+    "recall_at_10": {
+     "value": 0.044594,
+     "lo": 0.031086,
+     "hi": 0.061518
+    },
+    "lift_at_10": {
+     "value": 0.445698,
+     "lo": 0.310608,
+     "hi": 0.614235
+    }
+   }
+  },
+  "paired": {
+   "rules - single_bidder": {
+    "pr_auc": {
+     "value": -0.001591,
+     "lo": -0.005423,
+     "hi": 0.008292
+    },
+    "lift_at_10": {
+     "value": 0.225027,
+     "lo": -0.141385,
+     "hi": 0.554255
+    }
+   },
+   "rules - equal_weight": {
+    "pr_auc": {
+     "value": 0.000438,
+     "lo": -0.003295,
+     "hi": 0.009165
+    },
+    "lift_at_10": {
+     "value": 0.091668,
+     "lo": -0.178959,
+     "hi": 0.321667
+    }
+   },
+   "anomaly - single_bidder": {
+    "pr_auc": {
+     "value": 0.00017,
+     "lo": -0.004727,
+     "hi": 0.008113
+    },
+    "lift_at_10": {
+     "value": 0.072309,
+     "lo": -0.244038,
+     "hi": 0.421399
+    }
+   }
+  }
+ },
+ "flags": [
+  {
+   "flag": "T01",
+   "name": "Single bidder",
+   "fired": 1863,
+   "clear": 3106,
+   "positives_fired": 50,
+   "rate_fired": 0.026838,
+   "rate_clear": 0.086607,
+   "risk_ratio": 0.309889,
+   "rr_lo": 0.202444,
+   "rr_hi": 0.458408
+  },
+  {
+   "flag": "T02",
+   "name": "Short submission window",
+   "fired": 283,
+   "clear": 4898,
+   "positives_fired": 20,
+   "rate_fired": 0.070671,
+   "rate_clear": 0.061454,
+   "risk_ratio": 1.149995,
+   "rr_lo": 0.674246,
+   "rr_hi": 1.680779
+  },
+  {
+   "flag": "T03",
+   "name": "Non-open procedure",
+   "fired": 166,
+   "clear": 5281,
+   "positives_fired": 3,
+   "rate_fired": 0.018072,
+   "rate_clear": 0.061541,
+   "risk_ratio": 0.293661,
+   "rr_lo": 0.0,
+   "rr_hi": 0.630895
+  },
+  {
+   "flag": "T04",
+   "name": "Estimate just below a legal ceiling",
+   "fired": 180,
+   "clear": 2893,
+   "positives_fired": 22,
+   "rate_fired": 0.122222,
+   "rate_clear": 0.055652,
+   "risk_ratio": 2.196204,
+   "rr_lo": 0.830782,
+   "rr_hi": 3.716046
+  },
+  {
+   "flag": "T05",
+   "name": "Possible split purchase",
+   "fired": 55,
+   "clear": 3014,
+   "positives_fired": 9,
+   "rate_fired": 0.163636,
+   "rate_clear": 0.057067,
+   "risk_ratio": 2.867442,
+   "rr_lo": 0.0,
+   "rr_hi": 6.064015
+  },
+  {
+   "flag": "T06",
+   "name": "Round-number award",
+   "fired": 1086,
+   "clear": 4177,
+   "positives_fired": 72,
+   "rate_fired": 0.066298,
+   "rate_clear": 0.061049,
+   "risk_ratio": 1.085993,
+   "rr_lo": 0.600805,
+   "rr_hi": 1.71237
+  },
+  {
+   "flag": "T07",
+   "name": "Awards above estimate",
+   "fired": 217,
+   "clear": 5185,
+   "positives_fired": 8,
+   "rate_fired": 0.036866,
+   "rate_clear": 0.061331,
+   "risk_ratio": 0.601107,
+   "rr_lo": 0.221508,
+   "rr_hi": 1.064959
+  },
+  {
+   "flag": "T08",
+   "name": "Large contract amendment",
+   "fired": 151,
+   "clear": 5158,
+   "positives_fired": 4,
+   "rate_fired": 0.02649,
+   "rate_clear": 0.060682,
+   "risk_ratio": 0.436536,
+   "rr_lo": 0.0,
+   "rr_hi": 0.974044
+  },
+  {
+   "flag": "T09",
+   "name": "Repeat winner for a buyer",
+   "fired": 34,
+   "clear": 5087,
+   "positives_fired": 0,
+   "rate_fired": 0.0,
+   "rate_clear": 0.060153,
+   "risk_ratio": 0.0,
+   "rr_lo": 0.0,
+   "rr_hi": 0.0
+  },
+  {
+   "flag": "G02",
+   "name": "Bid-rotation group",
+   "fired": 0,
+   "clear": 5082,
+   "positives_fired": 0,
+   "rate_fired": null,
+   "rate_clear": 0.062967,
+   "risk_ratio": null,
+   "rr_lo": null,
+   "rr_hi": null
+  },
+  {
+   "flag": "G03",
+   "name": "Consistent-loser pair",
+   "fired": 126,
+   "clear": 4956,
+   "positives_fired": 6,
+   "rate_fired": 0.047619,
+   "rate_clear": 0.063358,
+   "risk_ratio": 0.751592,
+   "rr_lo": 0.185045,
+   "rr_hi": 1.711903
+  },
+  {
+   "flag": "G04",
+   "name": "Exclusive to one buyer",
+   "fired": 260,
+   "clear": 5187,
+   "positives_fired": 8,
+   "rate_fired": 0.030769,
+   "rate_clear": 0.061693,
+   "risk_ratio": 0.49875,
+   "rr_lo": 0.0,
+   "rr_hi": 1.339138
+  },
+  {
+   "flag": "G05",
+   "name": "Consortium bids against own member",
+   "fired": 12,
+   "clear": 5070,
+   "positives_fired": 0,
+   "rate_fired": 0.0,
+   "rate_clear": 0.063116,
+   "risk_ratio": 0.0,
+   "rr_lo": 0.0,
+   "rr_hi": 0.0
+  }
+ ],
+ "calibration_check": [
+  {
+   "level": "entity",
+   "mode": "anomaly",
+   "slope": 3.166508,
+   "tiers": [
+    {
+     "tier": "high",
+     "units": 126,
+     "positives": 11,
+     "mean_predicted": 0.078935,
+     "observed": 0.087302,
+     "observed_lo": 0.040641,
+     "observed_hi": 0.136765,
+     "lift": 2.929612,
+     "lift_lo": 1.523802,
+     "lift_hi": 4.511445
+    },
+    {
+     "tier": "elevated",
+     "units": 381,
+     "positives": 18,
+     "mean_predicted": 0.058112,
+     "observed": 0.047244,
+     "observed_lo": 0.025445,
+     "observed_hi": 0.069771,
+     "lift": 1.585388,
+     "lift_lo": 0.971026,
+     "lift_hi": 2.225121
+    },
+    {
+     "tier": "other",
+     "units": 1540,
+     "positives": 32,
+     "mean_predicted": 0.019998,
+     "observed": 0.020779,
+     "observed_lo": 0.013941,
+     "observed_hi": 0.028459,
+     "lift": 0.697296,
+     "lift_lo": 0.522313,
+     "lift_hi": 0.87089
+    }
+   ]
+  },
+  {
+   "level": "entity",
+   "mode": "rules",
+   "slope": -1.53016,
+   "tiers": [
+    {
+     "tier": "high",
+     "units": 100,
+     "positives": 2,
+     "mean_predicted": 0.015301,
+     "observed": 0.02,
+     "observed_lo": 0.0,
+     "observed_hi": 0.049029,
+     "lift": 0.671148,
+     "lift_lo": 0.0,
+     "lift_hi": 1.638649
+    },
+    {
+     "tier": "elevated",
+     "units": 332,
+     "positives": 3,
+     "mean_predicted": 0.017358,
+     "observed": 0.009036,
+     "observed_lo": 0.0,
+     "observed_hi": 0.021086,
+     "lift": 0.303229,
+     "lift_lo": 0.0,
+     "lift_hi": 0.694024
+    },
+    {
+     "tier": "other",
+     "units": 1615,
+     "positives": 56,
+     "mean_predicted": 0.033499,
+     "observed": 0.034675,
+     "observed_lo": 0.026462,
+     "observed_hi": 0.044445,
+     "lift": 1.163599,
+     "lift_lo": 1.072088,
+     "lift_hi": 1.242172
+    }
+   ]
+  },
+  {
+   "level": "tender",
+   "mode": "anomaly",
+   "slope": -0.209255,
+   "tiers": [
+    {
+     "tier": "high",
+     "units": 158,
+     "positives": 4,
+     "mean_predicted": 0.067761,
+     "observed": 0.025316,
+     "observed_lo": 0.005548,
+     "observed_hi": 0.052981,
+     "lift": 0.420423,
+     "lift_lo": 0.084563,
+     "lift_hi": 0.793845
+    },
+    {
+     "tier": "elevated",
+     "units": 413,
+     "positives": 15,
+     "mean_predicted": 0.069112,
+     "observed": 0.03632,
+     "observed_lo": 0.013954,
+     "observed_hi": 0.062781,
+     "lift": 0.603149,
+     "lift_lo": 0.274151,
+     "lift_hi": 0.937578
+    },
+    {
+     "tier": "other",
+     "units": 4876,
+     "positives": 309,
+     "mean_predicted": 0.07628,
+     "observed": 0.063372,
+     "observed_lo": 0.039035,
+     "observed_hi": 0.091148,
+     "lift": 1.052394,
+     "lift_lo": 1.016733,
+     "lift_hi": 1.088026
+    }
+   ]
+  },
+  {
+   "level": "tender",
+   "mode": "rules",
+   "slope": -1.298046,
+   "tiers": [
+    {
+     "tier": "high",
+     "units": 293,
+     "positives": 15,
+     "mean_predicted": 0.042401,
+     "observed": 0.051195,
+     "observed_lo": 0.013029,
+     "observed_hi": 0.104899,
+     "lift": 0.850173,
+     "lift_lo": 0.306221,
+     "lift_hi": 1.460943
+    },
+    {
+     "tier": "elevated",
+     "units": 1065,
+     "positives": 52,
+     "mean_predicted": 0.048976,
+     "observed": 0.048826,
+     "observed_lo": 0.024366,
+     "observed_hi": 0.079573,
+     "lift": 0.810844,
+     "lift_lo": 0.542799,
+     "lift_hi": 1.068824
+    },
+    {
+     "tier": "other",
+     "units": 3887,
+     "positives": 258,
+     "mean_predicted": 0.084294,
+     "observed": 0.066375,
+     "observed_lo": 0.041639,
+     "observed_hi": 0.094141,
+     "lift": 1.102272,
+     "lift_lo": 0.999791,
+     "lift_hi": 1.206489
+    },
+    {
+     "tier": "low_coverage",
+     "units": 202,
+     "positives": 3,
+     "mean_predicted": 0.06652,
+     "observed": 0.014851,
+     "observed_lo": 0.0,
+     "observed_hi": 0.032559,
+     "lift": 0.246634,
+     "lift_lo": 0.0,
+     "lift_hi": 0.512972
+    }
+   ]
+  }
+ ],
+ "sensitivity": {
+  "without_prior_sanctions": {
+   "removed": 271,
+   "n": 1776,
+   "positives": 36,
+   "positive_clusters": 36,
+   "base_rate": 0.02027,
+   "scores": {
+    "rules": {
+     "auc": {
+      "value": 0.39549,
+      "lo": 0.297439,
+      "hi": 0.488202
+     },
+     "pr_auc": {
+      "value": 0.016611,
+      "lo": 0.010826,
+      "hi": 0.029671
+     },
+     "lift_at_10": {
+      "value": 0.554307,
+      "lo": 0.0,
+      "hi": 1.42623
+     }
+    },
+    "single_bidder": {
+     "auc": {
+      "value": 0.362771,
+      "lo": 0.26121,
+      "hi": 0.47227
+     },
+     "pr_auc": {
+      "value": 0.015687,
+      "lo": 0.010556,
+      "hi": 0.025665
+     },
+     "lift_at_10": {
+      "value": 0.831461,
+      "lo": 0.0,
+      "hi": 1.790966
+     }
+    }
+   },
+   "paired": {
+    "rules - single_bidder": {
+     "pr_auc": {
+      "value": 0.000924,
+      "lo": -0.006467,
+      "hi": 0.009407
+     },
+     "lift_at_10": {
+      "value": -0.277154,
+      "lo": -1.24799,
+      "hi": 0.643711
+     }
+    }
+   }
+  },
+  "without_reinstated_only_positives": {
+   "removed": 1,
+   "n": 2046,
+   "positives": 60,
+   "positive_clusters": 60,
+   "base_rate": 0.029326,
+   "scores": {
+    "rules": {
+     "auc": {
+      "value": 0.415454,
+      "lo": 0.342021,
+      "hi": 0.488471
+     },
+     "pr_auc": {
+      "value": 0.024151,
+      "lo": 0.01834,
+      "hi": 0.034228
+     },
+     "lift_at_10": {
+      "value": 0.665366,
+      "lo": 0.153546,
+      "hi": 1.309148
+     }
+    },
+    "single_bidder": {
+     "auc": {
+      "value": 0.316956,
+      "lo": 0.252881,
+      "hi": 0.391205
+     },
+     "pr_auc": {
+      "value": 0.020297,
+      "lo": 0.015715,
+      "hi": 0.027825
+     },
+     "lift_at_10": {
+      "value": 0.499024,
+      "lo": 0.0,
+      "hi": 1.174424
+     }
+    }
+   },
+   "paired": {
+    "rules - single_bidder": {
+     "pr_auc": {
+      "value": 0.003854,
+      "lo": -0.001349,
+      "hi": 0.010601
+     },
+     "lift_at_10": {
+      "value": 0.166341,
+      "lo": -0.598829,
+      "hi": 0.981687
+     }
+    }
+   }
+  },
+  "t04_widened_to_90": {
+   "n": 2047,
+   "positives": 61,
+   "positive_clusters": 61,
+   "base_rate": 0.0298,
+   "scores": {
+    "rules": {
+     "auc": {
+      "value": 0.416539,
+      "lo": 0.350181,
+      "hi": 0.484217
+     },
+     "pr_auc": {
+      "value": 0.025513,
+      "lo": 0.018553,
+      "hi": 0.041034
+     },
+     "lift_at_10": {
+      "value": 0.654778,
+      "lo": 0.0,
+      "hi": 1.288583
+     }
+    },
+    "single_bidder": {
+     "auc": {
+      "value": 0.312891,
+      "lo": 0.243002,
+      "hi": 0.385197
+     },
+     "pr_auc": {
+      "value": 0.020498,
+      "lo": 0.015839,
+      "hi": 0.02819
+     },
+     "lift_at_10": {
+      "value": 0.491084,
+      "lo": 0.0,
+      "hi": 1.141302
+     }
+    }
+   },
+   "paired": {
+    "rules - single_bidder": {
+     "pr_auc": {
+      "value": 0.005015,
+      "lo": -0.000733,
+      "hi": 0.016879
+     },
+     "lift_at_10": {
+      "value": 0.163695,
+      "lo": -0.614484,
+      "hi": 0.921797
+     }
+    }
+   }
+  },
+  "dev_and_holdout": {
+   "n": 3412,
+   "positives": 103,
+   "positive_clusters": 103,
+   "base_rate": 0.030188,
+   "scores": {
+    "rules": {
+     "auc": {
+      "value": 0.410258,
+      "lo": 0.352769,
+      "hi": 0.466599
+     },
+     "pr_auc": {
+      "value": 0.025082,
+      "lo": 0.020042,
+      "hi": 0.035979
+     },
+     "lift_at_10": {
+      "value": 0.678022,
+      "lo": 0.207792,
+      "hi": 1.190054
+     }
+    },
+    "anomaly": {
+     "auc": {
+      "value": 0.698925,
+      "lo": 0.652089,
+      "hi": 0.73732
+     },
+     "pr_auc": {
+      "value": 0.084691,
+      "lo": 0.05352,
+      "hi": 0.128549
+     },
+     "lift_at_10": {
+      "value": 2.457192,
+      "lo": 1.610973,
+      "hi": 3.303374
+     }
+    },
+    "single_bidder": {
+     "auc": {
+      "value": 0.318738,
+      "lo": 0.264782,
+      "hi": 0.374766
+     },
+     "pr_auc": {
+      "value": 0.020793,
+      "lo": 0.017254,
+      "hi": 0.026345
+     },
+     "lift_at_10": {
+      "value": 0.495037,
+      "lo": 0.118751,
+      "hi": 0.961949
+     }
+    },
+    "exposure": {
+     "auc": {
+      "value": 0.699265,
+      "lo": 0.650435,
+      "hi": 0.741911
+     },
+     "pr_auc": {
+      "value": 0.061489,
+      "lo": 0.045841,
+      "hi": 0.093065
+     },
+     "lift_at_10": {
+      "value": 2.345703,
+      "lo": 1.500961,
+      "hi": 3.132929
+     }
+    }
+   },
+   "paired": {
+    "rules - single_bidder": {
+     "pr_auc": {
+      "value": 0.004288,
+      "lo": 0.000408,
+      "hi": 0.013301
+     },
+     "lift_at_10": {
+      "value": 0.182985,
+      "lo": -0.415845,
+      "hi": 0.825218
+     }
+    }
+   }
+  }
+ },
+ "secondary_labels": {
+  "warning_from_2024 (suppliers)": {
+   "n": 3412,
+   "positives": 49,
+   "positive_clusters": 49,
+   "base_rate": 0.014361,
+   "scores": {
+    "rules": {
+     "auc": {
+      "value": 0.309005,
+      "lo": 0.230562,
+      "hi": 0.385719
+     },
+     "pr_auc": {
+      "value": 0.009637,
+      "lo": 0.007345,
+      "hi": 0.013169
+     },
+     "lift_at_10": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    "anomaly": {
+     "auc": {
+      "value": 0.652421,
+      "lo": 0.59526,
+      "hi": 0.708852
+     },
+     "pr_auc": {
+      "value": 0.021561,
+      "lo": 0.015273,
+      "hi": 0.033972
+     },
+     "lift_at_10": {
+      "value": 1.018021,
+      "lo": 0.243332,
+      "hi": 1.951945
+     }
+    },
+    "single_bidder": {
+     "auc": {
+      "value": 0.36941,
+      "lo": 0.281751,
+      "hi": 0.45537
+     },
+     "pr_auc": {
+      "value": 0.010761,
+      "lo": 0.008046,
+      "hi": 0.015604
+     },
+     "lift_at_10": {
+      "value": 0.429775,
+      "lo": 0.0,
+      "hi": 1.099178
+     }
+    }
+   },
+   "paired": {}
+  },
+  "complaint (tenders)": {
+   "n": 12470,
+   "positives": 1232,
+   "positive_clusters": 174,
+   "base_rate": 0.098797,
+   "scores": {
+    "rules": {
+     "auc": {
+      "value": 0.456452,
+      "lo": 0.435873,
+      "hi": 0.476432
+     },
+     "pr_auc": {
+      "value": 0.093799,
+      "lo": 0.079494,
+      "hi": 0.107954
+     },
+     "lift_at_10": {
+      "value": 0.925557,
+      "lo": 0.768823,
+      "hi": 1.067484
+     }
+    },
+    "anomaly": {
+     "auc": {
+      "value": 0.499489,
+      "lo": 0.473222,
+      "hi": 0.528597
+     },
+     "pr_auc": {
+      "value": 0.095392,
+      "lo": 0.078176,
+      "hi": 0.113412
+     },
+     "lift_at_10": {
+      "value": 0.925325,
+      "lo": 0.749463,
+      "hi": 1.124679
+     }
+    },
+    "single_bidder": {
+     "auc": {
+      "value": 0.411331,
+      "lo": 0.397077,
+      "hi": 0.425047
+     },
+     "pr_auc": {
+      "value": 0.09246,
+      "lo": 0.077358,
+      "hi": 0.107978
+     },
+     "lift_at_10": {
+      "value": 0.401343,
+      "lo": 0.342223,
+      "hi": 0.467167
+     }
+    }
+   },
+   "paired": {}
+  },
+  "cancelled (tenders)": {
+   "n": 12470,
+   "positives": 668,
+   "positive_clusters": 123,
+   "base_rate": 0.053569,
+   "scores": {
+    "rules": {
+     "auc": {
+      "value": 0.301642,
+      "lo": 0.284073,
+      "hi": 0.319994
+     },
+     "pr_auc": {
+      "value": 0.05015,
+      "lo": 0.042256,
+      "hi": 0.059519
+     },
+     "lift_at_10": {
+      "value": 0.149701,
+      "lo": 0.055683,
+      "hi": 0.236001
+     }
+    },
+    "anomaly": {
+     "auc": {
+      "value": 0.803497,
+      "lo": 0.770004,
+      "hi": 0.83788
+     },
+     "pr_auc": {
+      "value": 0.126687,
+      "lo": 0.103855,
+      "hi": 0.160164
+     },
+     "lift_at_10": {
+      "value": 2.45509,
+      "lo": 1.993382,
+      "hi": 3.056974
+     }
+    },
+    "single_bidder": {
+     "auc": {
+      "value": 0.358965,
+      "lo": 0.346044,
+      "hi": 0.369196
+     },
+     "pr_auc": {
+      "value": 0.053569,
+      "lo": 0.044982,
+      "hi": 0.063299
+     },
+     "lift_at_10": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    }
+   },
+   "paired": {}
+  }
+ }
+}
