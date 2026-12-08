@@ -1,0 +1,129 @@
+# TenderWatch stack. Default `make up` runs only the core services.
+# Heavier services (n8n, neo4j, prometheus/grafana) are added behind Compose profiles
+# — see the memory budget in docs/architecture.md.
+name: tenderwatch
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tenderwatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-tenderwatch}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    restart: unless-stopped
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tenderwatch}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-tenderwatch}
+      DATA_ROOT: /app
+      MASK_SALT: ${MASK_SALT:?set MASK_SALT in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./eval/data/manifest.json:/app/eval/data/manifest.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    deploy:
+      resources:
+        limits:
+          memory: 384m
+    restart: unless-stopped
+
+  # ---- Live pipeline (ADR 0012), only with `--profile n8n`: the live API and n8n.
+  api-live:
+    profiles: ["n8n"]
+    build: .
+    environment:
+      TW_ENV: live
+      # The eval database URL is passed only so the guard can refuse it (live/guard.py).
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tenderwatch}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-tenderwatch}
+      LIVE_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tenderwatch}:${POSTGRES_PASSWORD}@postgres:5432/tenderwatch_live
+      LIVE_DATA_DIR: /app/data/live
+      LIVE_CONSOLE_URL: ${LIVE_CONSOLE_URL:-http://127.0.0.1:8011}
+      DATA_ROOT: /app
+      MASK_SALT: ${MASK_SALT:?set MASK_SALT in .env (see .env.example)}
+      REVIEW_SECRET: ${REVIEW_SECRET:?set REVIEW_SECRET in .env (see .env.example)}
+      REVIEW_CARDS_PER_RUN: ${REVIEW_CARDS_PER_RUN:-5}
+      TW_TELEGRAM_CHAT_ID: ${TW_TELEGRAM_CHAT_ID:-}
+    ports:
+      - "127.0.0.1:${LIVE_API_PORT:-8011}:8000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./data/live:/app/data/live
+      - ./eval/data/manifest.json:/app/eval/data/manifest.json:ro
+      - ./eval/data/live-manifest.json:/app/eval/data/live-manifest.json
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    deploy:
+      resources:
+        limits:
+          memory: ${LIVE_API_MEMORY:-1536m}
+    restart: unless-stopped
+
+  n8n:
+    profiles: ["n8n"]
+    image: n8nio/n8n:2.50.8  # Sustainable Use License (fair-code), self-hosted internal use
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env (see .env.example)}
+      N8N_HOST: 127.0.0.1
+      N8N_PORT: 5678
+      N8N_SECURE_COOKIE: "false"  # plain http on 127.0.0.1 only
+      GENERIC_TIMEZONE: America/Asuncion
+      TZ: America/Asuncion
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_HIRING_BANNER_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"  # workflows get the chat id from the API, not env
+      # n8n 2.50.8 exhausted a 256 MB heap at start-up under a 512 MB cap (2026-12-07).
+      NODE_OPTIONS: --max-old-space-size=640
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+    depends_on:
+      api-live:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  n8n_data:
