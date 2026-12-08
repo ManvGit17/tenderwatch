@@ -63,7 +63,17 @@ make groundtruth # sanctions register (~30 min) + complaints + coverage
 make coverage    # re-run only the label join (docs/groundtruth-coverage.md)
 ```
 
-The console is at <http://127.0.0.1:8000/> and the API's interactive docs at <http://127.0.0.1:8000/docs>; `make ingest-api` starts the same ingest over HTTP, as n8n will.
+The console is at <http://127.0.0.1:8000/> and the API's interactive docs at <http://127.0.0.1:8000/docs>; `make ingest-api` starts the same ingest over HTTP.
+
+Live pipeline (optional, about 1.7 GB more memory; Telegram setup in [n8n/README.md](n8n/README.md)):
+
+```sh
+make live-init     # create tenderwatch_live, seed it with 2024, score with the frozen model
+make live-up       # api-live on 127.0.0.1:8011 + n8n on 127.0.0.1:5678 (--profile n8n)
+make n8n-import    # import and publish the three workflows (no credentials in the JSON)
+make live-status   # last jobs, sources and card counts
+make review-export # analyst decisions to data/reports/review-labels.csv (private)
+```
 
 ## Licence
 

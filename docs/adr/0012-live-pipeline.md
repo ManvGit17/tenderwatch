@@ -96,7 +96,29 @@ The user decided three things before implementation:
 - **Graph in the live database:** 10,786 processes, 4,733 entities, 38,082 co-bid edges, 5,437 pairs, 34 G05 consortia and 0 G02 clusters, the same as the eval database.
 - **Idle memory** (`docker stats`): n8n 606 MiB of 1 GiB; `api-live` 152 MiB of 1.5 GiB; eval API 83 MiB; Postgres 218 MiB.
 - **Eval fingerprints** (`make fingerprints`) after `api-live` and n8n started: all ten unchanged, and the weights hash is `28658b6f5bf02394`.
-- **Scheduled run, cards and decision:** recorded after Checkpoint B.
+
+## Measured (2026-12-07/08): scheduled run, cards, decision, watch
+
+- **Scheduled ingest** (job 2, started by the n8n schedule with no manual step, 6 min 5 s):
+  - check: 217.7 s; new files 2025 and 2026;
+  - ingest: 2025 had 10,876 processes inserted in 64.1 s, and 2026 had 5,382 in 40.2 s, with 0 failed;
+  - resolve: 7,461 entities in 1.9 s;
+  - flags: 258,552 rows in 12.9 s;
+  - graph: 25,492 processes, 7,352 entities, 78,711 edges, 16,350 pairs, 91 G03 pairs, 453 G04 entities, 40 G05 consortia and 0 G02 clusters, in 18.2 s;
+  - score: 1,230 high, 4,709 elevated, 3,961 low coverage and 18,828 other, in 10.5 s;
+  - cards: 761 new.
+  
+  `api-live` peaked at 511 MiB of its 1.5 GiB cap.
+- **Next scheduled run** (job 3): two HEAD requests, no new files, 1.5 s. It sent the 5 highest-scoring cards to Telegram and marked them sent; 756 wait.
+- **Decision (Checkpoint B):** a card's link opened the review page on this PC, and one decision, "Worth a closer look", was stored and exported (`make review-export`: 1 decision). A link opened on a phone cannot reach 127.0.0.1, so it records nothing; this is the localhost-only security model working as intended.
+- **Watch** (job 4, started by the schedule): 5 pages, the cap on a first run when nothing has been seen yet; 50 new debarments, of which 20 match a supplier in the live graph; 6.5 s. Digest (job 5): 761 new high-tier tenders, 756 cards waiting, 20 matched debarments; sent to Telegram.
+- **n8n operating notes:**
+  - Import a called sub-workflow before its caller, or publishing the caller fails.
+  - Give each import a fresh `versionId`, or n8n keeps the old version.
+  - Remove the root-owned import folder before copying.
+  - `n8n execute` cannot start a schedule-triggered workflow, so test runs use a temporary 5-minute cron.
+  - Never restart n8n while an execution is in flight: a restart during the first run dropped its review step, and that run's cards went out with the next run.
+  - A schedule tick while a job is running gets 409 "busy" and shows as a failed execution in n8n. That is expected.
 
 ## Consequences
 

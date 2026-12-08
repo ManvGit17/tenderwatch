@@ -130,7 +130,7 @@ Docker VM ≈ 5.8 GB, shared with other projects (ADR 0002).
 | Postgres 17 | everything | `make up` (default) | ≤ 0.5 GB (capped) |
 | FastAPI + console | API and console | `make up` (default) | ≤ 0.38 GB (capped; ~0.23 GB during ingest; 87.5 MiB during `make demo-check`). The console is static files served by the API: no extra container. Image 778 MB, of which the console build is about 0.7 MB |
 | n8n 2.50.8 | live pipeline | `--profile n8n` (`make live-up`) | ≤ 1 GB (capped; JS heap 640 MB). 606 MiB idle (`docker stats`, 2026-12-07). Under a 512 MB cap it ran out of heap at start-up |
-| Live API (`api-live`, same image, `TW_ENV=live`) | live pipeline | `--profile n8n` | ≤ 1.5 GB (capped); 152 MiB idle. Runs the live pipeline jobs in a thread |
+| Live API (`api-live`, same image, `TW_ENV=live`) | live pipeline | `--profile n8n` | ≤ 1.5 GB (capped); 152 MiB idle, 511 MiB peak while ingesting and rescoring 2024–2026 (28,728 processes, 2026-12-07). Runs the live pipeline jobs in a thread; the cap keeps about 3× headroom for later years |
 | Neo4j | optional | `--profile neo4j` | ~1.5 GB |
 | Prometheus + Grafana | planned | `--profile ops` | ~0.4 GB |
 | Ollama 3–4B model | explainer | host process (Windows Ollama, not in the Docker VM) | qwen3:4b-instruct-2507-q4_K_M (2.50 GB download): 3.19 GB loaded with num_ctx 4096, CPU only (`make ollama-check` during the 2026-12-07 batch); loaded only during `make explain`, unloaded at the end |
