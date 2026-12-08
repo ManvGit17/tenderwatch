@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" font-family="sans-serif" font-size="10">
+<rect width="360" height="360" fill="white"/>
+<text x="180.0" y="16" text-anchor="middle" font-size="11">entity / rules</text>
+<line x1="48.0" y1="312.0" x2="312.0" y2="48.0" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="48.0" y1="312.0" x2="312.0" y2="312.0" stroke="black"/>
+<line x1="48.0" y1="312.0" x2="48.0" y2="48.0" stroke="black"/>
+<text x="180.0" y="352" text-anchor="middle">predicted rate (held-out fold)</text>
+<text x="12" y="180.0" transform="rotate(-90 12 180.0)" text-anchor="middle">observed rate in dev</text>
+<text x="312.0" y="324.0" text-anchor="end">28%</text>
+<text x="44.0" y="52.0" text-anchor="end">28%</text>
+<line x1="102.2" y1="270.6" x2="102.2" y2="176.0" stroke="#2a6fb0"/><circle cx="102.2" cy="228.6" r="3.5" fill="#2a6fb0"/>
+<line x1="91.0" y1="302.7" x2="91.0" y2="222.6" stroke="#2a6fb0"/><circle cx="91.0" cy="266.2" r="3.5" fill="#2a6fb0"/>
+<line x1="82.4" y1="309.0" x2="82.4" y2="282.4" stroke="#2a6fb0"/><circle cx="82.4" cy="297.5" r="3.5" fill="#2a6fb0"/>
+<line x1="78.2" y1="312.0" x2="78.2" y2="84.4" stroke="#2a6fb0"/><circle cx="78.2" cy="207.2" r="3.5" fill="#2a6fb0"/>
+<line x1="75.2" y1="312.0" x2="75.2" y2="280.8" stroke="#2a6fb0"/><circle cx="75.2" cy="299.9" r="3.5" fill="#2a6fb0"/>
+<line x1="71.6" y1="307.5" x2="71.6" y2="272.3" stroke="#2a6fb0"/><circle cx="71.6" cy="292.7" r="3.5" fill="#2a6fb0"/>
+<line x1="68.2" y1="277.6" x2="68.2" y2="190.3" stroke="#2a6fb0"/><circle cx="68.2" cy="237.8" r="3.5" fill="#2a6fb0"/>
+<line x1="65.5" y1="312.0" x2="65.5" y2="312.0" stroke="#2a6fb0"/><circle cx="65.5" cy="312.0" r="3.5" fill="#2a6fb0"/>
+<line x1="63.2" y1="312.0" x2="63.2" y2="270.0" stroke="#2a6fb0"/><circle cx="63.2" cy="294.2" r="3.5" fill="#2a6fb0"/>
+</svg>

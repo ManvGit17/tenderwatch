@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" font-family="sans-serif" font-size="10">
+<rect width="360" height="360" fill="white"/>
+<text x="180.0" y="16" text-anchor="middle" font-size="11">tender / anomaly</text>
+<line x1="48.0" y1="312.0" x2="312.0" y2="48.0" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="48.0" y1="312.0" x2="312.0" y2="312.0" stroke="black"/>
+<line x1="48.0" y1="312.0" x2="48.0" y2="48.0" stroke="black"/>
+<text x="180.0" y="352" text-anchor="middle">predicted rate (held-out fold)</text>
+<text x="12" y="180.0" transform="rotate(-90 12 180.0)" text-anchor="middle">observed rate in dev</text>
+<text x="312.0" y="324.0" text-anchor="end">21%</text>
+<text x="44.0" y="52.0" text-anchor="end">21%</text>
+<line x1="144.9" y1="290.0" x2="144.9" y2="200.1" stroke="#2a6fb0"/><circle cx="144.9" cy="250.6" r="3.5" fill="#2a6fb0"/>
+<line x1="143.6" y1="269.0" x2="143.6" y2="130.3" stroke="#2a6fb0"/><circle cx="143.6" cy="207.9" r="3.5" fill="#2a6fb0"/>
+<line x1="141.7" y1="256.5" x2="141.7" y2="133.4" stroke="#2a6fb0"/><circle cx="141.7" cy="203.0" r="3.5" fill="#2a6fb0"/>
+<line x1="139.8" y1="258.3" x2="139.8" y2="120.7" stroke="#2a6fb0"/><circle cx="139.8" cy="191.5" r="3.5" fill="#2a6fb0"/>
+<line x1="137.0" y1="264.1" x2="137.0" y2="110.8" stroke="#2a6fb0"/><circle cx="137.0" cy="191.5" r="3.5" fill="#2a6fb0"/>
+<line x1="136.3" y1="283.8" x2="136.3" y2="93.2" stroke="#2a6fb0"/><circle cx="136.3" cy="201.2" r="3.5" fill="#2a6fb0"/>
+<line x1="134.6" y1="285.2" x2="134.6" y2="131.9" stroke="#2a6fb0"/><circle cx="134.6" cy="222.2" r="3.5" fill="#2a6fb0"/>
+<line x1="135.2" y1="301.7" x2="135.2" y2="201.8" stroke="#2a6fb0"/><circle cx="135.2" cy="260.2" r="3.5" fill="#2a6fb0"/>
+<line x1="131.0" y1="298.0" x2="131.0" y2="155.8" stroke="#2a6fb0"/><circle cx="131.0" cy="237.7" r="3.5" fill="#2a6fb0"/>
+<line x1="127.1" y1="295.6" x2="127.1" y2="186.3" stroke="#2a6fb0"/><circle cx="127.1" cy="250.5" r="3.5" fill="#2a6fb0"/>
+</svg>
