@@ -1,0 +1,31 @@
+a_scheme,a_identifier,b_scheme,b_identifier,candidate,evidence,label,label_basis
+PY-RUC,80097628-2,PY-RUC,DNCP-000748,same_name_different_id,different identifiers; member sets differ (0 shared of 4),different,member sets disjoint (DNCP consortium pages): different consortia
+PY-RUC,DNCP-001669,PY-RUC,DNCP-001671,same_name_different_id,different identifiers; members unknown for at least one side,different,distinct per-call DNCP provisional registrations (each in one process); members not published
+PY-RUC,DNCP-001936,PY-RUC,80102233-9,same_name_different_id,different identifiers; member sets differ (0 shared of 3),different,member sets disjoint (DNCP consortium pages): different consortia
+PY-RUC,80028480-1,PY-RUC,80099718-2,same_name_different_id,different identifiers,different,distinct RUCs: separate taxpayers; generic consortium name
+PY-RUC,DNCP-001775,PY-RUC,DNCP-001801,same_name_different_id,different identifiers; identical member sets (2 members),different,distinct per-call DNCP provisional registrations (each in one process) by the same member firms
+PY-RUC,DNCP-001784,PY-RUC,DNCP-001775,same_name_different_id,different identifiers; identical member sets (2 members),different,distinct per-call DNCP provisional registrations (each in one process) by the same member firms
+PY-RUC,80011156-7,PY-RUC,80061506-9,same_name_different_id,different identifiers,different,distinct RUCs: separate taxpayers; legal-form suffix differs (SACI vs SA)
+PY-RUC,80052796-8,PY-RUC,80075596-0,same_name_different_id,different identifiers; members unknown for at least one side,different,distinct RUCs: separate taxpayers; two consortium registrations
+PY-RUC,80130513-6,PY-RUC,80056216-0,same_name_different_id,different identifiers; members unknown for at least one side,different,distinct RUCs: separate taxpayers; generic consortium name
+PY-RUC,80130129-7,PY-RUC,DNCP-001582,same_name_different_id,different identifiers; members unknown for at least one side,different,RUC consortium vs DNCP provisional id; members of the provisional one not published; not merged without member evidence
+PY-RUC,80031728-9,PY-RUC,80087222-3,same_name_different_id,different identifiers,different,distinct RUCs: separate taxpayers; different legal types (Otros vs Sociedad Simple)
+PY-RUC,80011674-7,PY-RUC,80002941-0,same_name_different_id,different identifiers,different,distinct RUCs: separate taxpayers; different legal forms (SA vs SRL)
+PY-RUC,DNCP-001784,PY-RUC,DNCP-001801,same_name_different_id,different identifiers; identical member sets (2 members),different,distinct per-call DNCP provisional registrations (each in one process) by the same member firms
+PY-RUC,80002712-4,PY-RUC,80065739-0,similar_name,rapidfuzz token_set_ratio 100,different,"distinct RUCs: separate taxpayers; parent-like name vs a line-of-business firm (possible group, not identity)"
+PY-RUC,80002423-0,PY-RUC,80003035-4,similar_name,rapidfuzz token_set_ratio 93,different,distinct RUCs: separate taxpayers; different names and legal forms
+PY-RUC,80064024-1,PY-RUC,80015638-2,similar_name,rapidfuzz token_set_ratio 100,different,distinct RUCs: separate taxpayers; different legal forms (SA vs SRL)
+PY-RUC,80074288-5,PY-RUC,80093983-2,similar_name,rapidfuzz token_set_ratio 100,different,distinct RUCs: separate taxpayers; different legal types
+PY-RUC,80112213-9,PY-RUC,80072319-8,similar_name,rapidfuzz token_set_ratio 100,different,distinct RUCs: separate taxpayers; numbered successor firm (II)
+PY-RUC,80062817-9,PY-RUC,80001788-9,similar_name,rapidfuzz token_set_ratio 96.6,different,distinct RUCs: separate taxpayers; different names (ZETA vs AZETA)
+PY-RUC,80029237-5,PY-RUC,80029801-2,similar_name,rapidfuzz token_set_ratio 100,different,distinct RUCs: separate taxpayers; different names
+PY-RUC,80010307-6,PY-RUC,80002996-8,similar_name,rapidfuzz token_set_ratio 92.9,different,distinct RUCs: separate taxpayers; different names (MGM vs GENERAL)
+PY-RUC,80020860-9,PY-RUC,80101213-9,near_miss,rapidfuzz token_set_ratio 85.7 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80062276-6,PY-RUC,80020860-9,near_miss,rapidfuzz token_set_ratio 85.7 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80004842-3,PY-RUC,80021651-2,near_miss,rapidfuzz token_set_ratio 87.3 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80001918-0,PY-RUC,80020095-0,near_miss,rapidfuzz token_set_ratio 86.7 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80020860-9,PY-RUC,80023989-0,near_miss,rapidfuzz token_set_ratio 85.7 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80063383-0,PY-RUC,80020860-9,near_miss,rapidfuzz token_set_ratio 85.7 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80016585-3,PY-RUC,80034174-0,near_miss,rapidfuzz token_set_ratio 85.7 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80064612-6,PY-RUC,80086423-9,near_miss,rapidfuzz token_set_ratio 85.0 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
+PY-RUC,80087537-0,PY-RUC,80101213-9,near_miss,rapidfuzz token_set_ratio 89.7 (below threshold),different,distinct RUCs: separate taxpayers; clearly different names (near-miss below threshold)
