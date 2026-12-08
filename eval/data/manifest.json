@@ -1,0 +1,48 @@
+{
+  "entries": [
+    {
+      "key": "dncp-complaints-2024",
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2024/com-masivo.zip",
+      "local_path": "data/raw/dncp-complaints-2024.zip",
+      "sha256": "8e1ba25ef137ce09aee7ec2db5fb2fece5d5a17987b097a555af7a42f4fb6c96",
+      "bytes": 5025828,
+      "retrieved_at": "2026-12-06T06:33:29+00:00",
+      "publisher": "Dirección Nacional de Contrataciones Públicas (DNCP), Paraguay",
+      "licence": "CC-BY-4.0",
+      "notes": "Complaints (protestas-denuncias) CSV archive. Members: records.csv (13129 KB), records.sha (0 KB), documents.csv (699 KB), documents.sha (0 KB), events.csv (8568 KB), events.sha (0 KB), intervenients.csv (1618 KB), intervenients.sha (0 KB), complaints.csv (185 KB), complaints.sha (0 KB), releases.csv (4301 KB), releases.sha (0 KB)"
+    },
+    {
+      "key": "dncp-consortium-members",
+      "url": "https://www.contrataciones.gov.py/proveedor/<slug>/miembros-consorcio.html",
+      "local_path": "data/raw/dncp_consortium_members.csv",
+      "sha256": "291276a9381451bb466be5ff22ac0271d791327ebdac458ffb68e2036edc5335",
+      "bytes": 12061,
+      "retrieved_at": "2026-12-06T10:53:22+00:00",
+      "publisher": "DNCP Paraguay (public supplier pages)",
+      "licence": "Public supplier pages on contrataciones.gov.py (DNCP open data is CC-BY-4.0)",
+      "notes": "225 consortium suppliers from the loaded DB; member RUCs only, names not stored. Fetched at 1 request/s."
+    },
+    {
+      "key": "dncp-ocds-2024",
+      "url": "https://data.open-contracting.org/en/publication/63/download?name=2024.jsonl.gz",
+      "local_path": "data/raw/dncp-2024.jsonl.gz",
+      "sha256": "9884f54dee5dd1dc2caef961d9d562ccf61542a6379c09a026a5bcdb90011ebd",
+      "bytes": 185515606,
+      "retrieved_at": "2026-12-06T06:09:00+00:00",
+      "publisher": "Dirección Nacional de Contrataciones Públicas (DNCP), Paraguay",
+      "licence": "CC-BY-4.0",
+      "notes": "OCDS compiled releases (JSON Lines, gzip) via the OCP Data Registry."
+    },
+    {
+      "key": "dncp-sanctions",
+      "url": "https://www.contrataciones.gov.py/buscador/sanciones.html?tipo_sancion=<INHA|AMO|MUL>&incluir_no_vigentes=1&order=<several>",
+      "local_path": "data/raw/dncp_sanctions.csv",
+      "sha256": "7b6e6f7b5bcb23aca329a08c9963e36e34d5def2a672a05ecbe2872443d11377",
+      "bytes": 235028,
+      "retrieved_at": "2026-12-06T06:44:06+00:00",
+      "publisher": "Dirección Nacional de Contrataciones Públicas (DNCP), Paraguay",
+      "licence": "Public register on contrataciones.gov.py (DNCP open data is CC-BY-4.0)",
+      "notes": "Parsed from the public search pages; names not stored. re-deduplicated offline: {'Amonestacion': 1057, 'Inhabilitacion': 1887, 'Multa': 2}"
+    }
+  ]
+}
