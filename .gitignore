@@ -1,0 +1,31 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# data: raw downloads and samples never enter the repo (manifests in eval/data/ do)
+data/*
+!data/README.md
+
+# node (console)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# local planning notes (kept on disk, not published)
+PLAN.md
+CLAUDE.md
+docs/learning-log.md
