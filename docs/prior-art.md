@@ -1,6 +1,6 @@
 # Prior art
 
-What already exists for detecting corruption risk in procurement data, and what TenderWatch adds. Links checked 2026-12-06.
+What already exists for detecting corruption risk in procurement data, and what TenderWatch adds. Links checked 2026-12-06; the Cardinal row and "What TenderWatch adds" were corrected 2026-12-08 to match what was built.
 
 ## Red-flag methods and catalogues
 
@@ -18,14 +18,14 @@ What already exists for detecting corruption risk in procurement data, and what 
 
 | Tool | What it does | Relation to TenderWatch |
 |---|---|---|
-| **OCP Cardinal** — [github.com/open-contracting/cardinal-rs](https://github.com/open-contracting/cardinal-rs), [docs](https://cardinal.readthedocs.io/en/latest/), PyPI `ocdscardinal` 0.0.9 | Rust CLI/library that computes red flags directly on OCDS data. Implements R003 short submission period, R018 single bid, R024 price close to winning bid, R025 excessive unsuccessful bids, R028 identical bid prices, R030 late bid won, R035 all except winning bid disqualified, R036 lowest bid disqualified, R038 excessive disqualified bids, R048 heterogeneous supplier, R058 heavily discounted bid | **Closest prior art.** TenderWatch does not re-implement these silently: the flags stage runs Cardinal on the same snapshot and compares flag counts; the evaluation uses "Cardinal flags only" as a baseline alongside single-bidder-only and random. |
+| **OCP Cardinal** — [github.com/open-contracting/cardinal-rs](https://github.com/open-contracting/cardinal-rs), [docs](https://cardinal.readthedocs.io/en/latest/), PyPI `ocdscardinal` 0.0.9 | Rust CLI/library that computes red flags directly on OCDS data. Implements R003 short submission period, R018 single bid, R024 price close to winning bid, R025 excessive unsuccessful bids, R028 identical bid prices, R030 late bid won, R035 all except winning bid disqualified, R036 lowest bid disqualified, R038 excessive disqualified bids, R048 heterogeneous supplier, R058 heavily discounted bid | **Closest prior art.** TenderWatch's per-tender flag codes follow the same OCP guide where definitions match (`docs/redflags.md`). A Cardinal run on the same snapshot was planned as an evaluation baseline but was **not done**; the evaluation's baselines are single bidder only, equal-weight flags (CRI-style), tier-only, won-tender count and random (`eval/reports/report.md`). |
 | OCDS Kit, Flatten Tool, Kingfisher (OCP) | OCDS processing, flattening, collection | Infrastructure; the registry's files come from Kingfisher Collect. |
 
 ## What TenderWatch adds
 
 1. **Graph-based collusion indicators** across tenders — win concentration (HHI per buyer), bid rotation, persistent co-bidding with a consistent loser, buyer–supplier exclusivity. Per-tender flags (and Cardinal) cannot see these patterns.
-2. **A measured evaluation against an exact-match label**: DNCP's own sanctions register joins to the OCDS data on tax ID, so results do not depend on fuzzy name matching. Reported as precision@k, PR-AUC and lift over single-bidder-only, Cardinal-only and random baselines.
-3. **End-to-end and operational**: scheduled ingestion, an analyst confirm/dismiss loop and new-tender alerts (n8n), and a console with an evidence-grounded explanation per flag.
+2. **A measured, pre-registered evaluation against an exact-match label**: DNCP's own sanctions register joins to the OCDS data on tax ID, so results do not depend on fuzzy name matching. Reported as AUC, PR-AUC, precision, recall and lift at fixed cut-offs, with cluster-bootstrap intervals, against single-bidder, equal-weight, tier-only, exposure and random baselines. The result was negative for the rule score (`eval/reports/report.md`).
+3. **End-to-end and operational**: scheduled ingestion, analyst review cards with a "worth a closer look / not a concern / unsure" decision, and a daily digest (n8n), plus a console with an evidence-grounded explanation per tender.
 4. **Privacy by design** for a dataset where half the bidders are natural persons.
 
 What TenderWatch does **not** claim: a new red-flag theory, or proof of corruption.

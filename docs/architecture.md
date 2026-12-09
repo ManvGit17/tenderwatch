@@ -10,7 +10,7 @@ flowchart LR
   ADP --> NORM[normalise → OCDS-shaped model]
   NORM --> PG[(Postgres<br/>tenders, bids, awards, suppliers)]
   PG --> ER[entity resolution<br/>RUC-first, consortia → members]
-  ER --> GRAPH[graph builder<br/>networkx; optional Neo4j export]
+  ER --> GRAPH[graph builder<br/>networkx]
   ER --> FLAGS[red-flag engine<br/>per-tender indicators]
   GRAPH --> COLL[collusion flags<br/>HHI, rotation, co-bidding, exclusivity]
   FLAGS --> SCORE[risk score + calibration]
@@ -19,7 +19,7 @@ flowchart LR
   EXPL --> API[FastAPI]
   API --> UI[React: ranked list · tender detail · graph view]
   subgraph Loop["n8n: human + watch"]
-    API --> REV[analyst review card<br/>confirm / dismiss] --> API
+    API --> REV[analyst review card<br/>closer look / not a concern / unsure] --> API
     SCORE --> ALERT[new high-risk tender → alert]
   end
   subgraph Eval["eval/ (offline)"]
@@ -131,8 +131,10 @@ Docker VM ≈ 5.8 GB, shared with other projects (ADR 0002).
 | FastAPI + console | API and console | `make up` (default) | ≤ 0.38 GB (capped; ~0.23 GB during ingest; 87.5 MiB during `make demo-check`). The console is static files served by the API: no extra container. Image 778 MB, of which the console build is about 0.7 MB |
 | n8n 2.50.8 | live pipeline | `--profile n8n` (`make live-up`) | ≤ 1 GB (capped; JS heap 640 MB). 606 MiB idle (`docker stats`, 2026-12-07). Under a 512 MB cap it ran out of heap at start-up |
 | Live API (`api-live`, same image, `TW_ENV=live`) | live pipeline | `--profile n8n` | ≤ 1.5 GB (capped); 152 MiB idle, 511 MiB peak while ingesting and rescoring 2024–2026 (28,728 processes, 2026-12-07). Runs the live pipeline jobs in a thread; the cap keeps about 3× headroom for later years |
-| Neo4j | optional | `--profile neo4j` | ~1.5 GB |
-| Prometheus + Grafana | planned | `--profile ops` | ~0.4 GB |
+| Neo4j | not built (stretch goal, future work) | — | ~1.5 GB |
+| Prometheus v3.16.0 | metrics | `--profile ops` | ≤ 256 MB (capped); 39 MiB idle (`docker stats`, 2026-12-08); 7-day or 256 MB retention |
+| Grafana 13.3.3 | dashboard | `--profile ops` | ≤ 384 MB (capped); 278 MiB idle (2026-12-08). It sat at 243 MiB under a 256 MB cap, so the cap was raised |
+| `make bootstrap` pipeline | fresh-clone rebuild | host processes | 151 s from downloaded files to a fingerprint-checked database; score step peaks at 1,640 MiB private memory (isolation forest), ingest 274 MiB (ADR 0013) |
 | Ollama 3–4B model | explainer | host process (Windows Ollama, not in the Docker VM) | qwen3:4b-instruct-2507-q4_K_M (2.50 GB download): 3.19 GB loaded with num_ctx 4096, CPU only (`make ollama-check` during the 2026-12-07 batch); loaded only during `make explain`, unloaded at the end |
 
 ## Ports
@@ -144,6 +146,8 @@ Docker VM ≈ 5.8 GB, shared with other projects (ADR 0002).
 | Console dev server (Vite, `make console-dev`) | 127.0.0.1:5173, proxies `/v1` to :8000 |
 | Live API + console (`--profile n8n`) | 127.0.0.1:8011 (8001 is used by another project) |
 | n8n (`--profile n8n`) | 127.0.0.1:5678 |
+| Prometheus (`--profile ops`) | 127.0.0.1:9090 |
+| Grafana (`--profile ops`) | 127.0.0.1:3000 |
 
 ## Console
 
@@ -185,3 +189,12 @@ n8n (cron / backfill webhook) ──POST /live/jobs──▶ api-live (TW_ENV=li
 | `sanction_watch` | debarments seen by the watch, the matched live entity, digested time |
 
 Make targets: `live-freeze`, `live-init`, `live-run [YEAR=]`, `live-status`, `live-up`, `n8n-import`, `review-export`.
+
+## Deploy and observability
+
+Decisions: [ADR 0013](adr/0013-deploy-and-ops.md).
+
+- `make bootstrap` (`scripts/bootstrap.py`) goes from a fresh clone to a demo database: hash-checked snapshot, migrations, ingest, consortium members, resolve, flags, graph, scores and template explanations. It ends with `scripts/fingerprints.py`, so a rebuild either matches the recorded results or says which table differs. It refuses `_live` databases and databases that already hold scores (unless `FORCE=1`).
+- Both APIs expose `/metrics` (local and private callers only). Request metrics are labelled by route template, never the raw path. Database gauges are aggregate counts: tenders by tier and, in live mode, cards, decisions and the latest job per kind.
+- `--profile ops` adds Prometheus (scraping `api` and `api-live`) and Grafana, with a provisioned datasource and the "TenderWatch" dashboard from `ops/`.
+- `make readme-gif` captures `docs/media/demo.gif` with Playwright (dependency group `media`), with supplier identifiers blanked. `make readme-numbers` regenerates the README's numbers from `eval/reports/results.json`.
