@@ -62,6 +62,8 @@ class TreeMemory:
         self.job = k32.CreateJobObjectW(None, None)
 
     def attach(self, proc: subprocess.Popen[bytes]) -> None:
+        if sys.platform != "win32":
+            return
         handle = getattr(proc, "_handle", None)
         if self.job and handle is not None:
             import ctypes
@@ -71,6 +73,8 @@ class TreeMemory:
             k32.AssignProcessToJobObject(self.job, int(handle))
 
     def peak_mb(self) -> float | None:
+        if sys.platform != "win32":
+            return None
         if not self.job:
             return None
         import ctypes
