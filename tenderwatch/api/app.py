@@ -21,6 +21,7 @@ from sqlalchemy import Engine, func, select, table, text
 
 from tenderwatch.adapters.ocds_file import adapter_for
 from tenderwatch.api.console import router_for
+from tenderwatch.api.metrics import install as install_metrics
 from tenderwatch.db import get_engine
 from tenderwatch.ingest.loader import create_job, mark_stale_jobs, run_job
 from tenderwatch.model.tables import IngestJob
@@ -35,6 +36,7 @@ API_PREFIXES = (
     "live/",
     "ingest",
     "health",
+    "metrics",
     "stats",
     "docs",
     "redoc",
@@ -103,6 +105,7 @@ def create_app(
     else:
         db = engine or get_engine()
         app.include_router(router_for(db))
+    install_metrics(app, db, env)
     running: dict[str, threading.Thread] = {}
     lock = threading.Lock()
 

@@ -10,6 +10,7 @@ dependencies = [
     "fastapi>=0.165.2",
     "httpx>=0.29.0",
     "networkx>=3.7",
+    "prometheus-client>=0.26.0",
     "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
@@ -30,6 +31,10 @@ dev = [
 ]
 explain = [
     "litellm>=1.112.2",
+]
+media = [
+    "pillow>=13.0.0",
+    "playwright>=1.65.3",
 ]
 
 [tool.uv]
@@ -68,6 +73,11 @@ ignore_missing_imports = true  # scikit-learn ships no type information
 module = ["litellm", "litellm.*"]
 follow_imports = "skip"  # imported lazily in tenderwatch/explain/client.py only, typed as Any
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["playwright", "playwright.*", "PIL", "PIL.*"]
+follow_imports = "skip"  # dependency group `media`, used only by scripts/readme_gif.py; Any here
+ignore_missing_imports = true  # and in CI, where the group is not installed
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
