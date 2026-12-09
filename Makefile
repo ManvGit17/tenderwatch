@@ -11,14 +11,14 @@ UNLOAD ?=
 NPM ?= npm
 CONSOLE := console
 
-.PHONY: help sync lint typecheck test ci up down sample profile groundtruth coverage \
+.PHONY: help sync lint typecheck test ci up down bootstrap sample profile groundtruth coverage \
 	migrate ingest ingest-api reconcile test-db consortia resolve entities-sample entities-check \
 	flags flags-report flags-spotcheck graph graph-report graph-verify cobidders \
 	score score-rules score-anomaly calibrate score-report score-spotcheck eval backup \
 	explain explain-template explain-report explain-sample explain-check ollama-check fingerprints \
 	live-freeze live-init live-run live-status live-up n8n-import review-export \
 	console-install console-types console-dev console-build console-check demo demo-check \
-	console-privacy redaction-stats
+	console-privacy redaction-stats readme-gif readme-numbers grafana-shot
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -43,6 +43,9 @@ up: ## Start the default stack (Postgres on localhost:$$POSTGRES_PORT)
 
 down: ## Stop the stack (data volume kept)
 	docker compose down
+
+bootstrap: sync up ## Fresh clone to a demo database: data, pipeline, fingerprint check (ADR 0013)
+	PYTHONIOENCODING=utf-8 $(RUN) python -m scripts.bootstrap $(if $(FORCE),--force,)
 
 sample: ## Download the DNCP OCDS snapshot and record its hash
 	$(RUN) python -m eval.data.fetch_dncp
@@ -207,3 +210,13 @@ console-privacy: ## Scan the running API's responses for supplier names and pers
 
 redaction-stats: ## Count titles changed by the console's name redaction (aggregate only)
 	PYTHONIOENCODING=utf-8 $(RUN) python -m scripts.redaction_stats
+
+# ---------------------------------------------------------------- docs and media (ADR 0013)
+readme-numbers: ## Rewrite the README numbers block from eval/reports/results.json (no holdout read)
+	PYTHONIOENCODING=utf-8 $(RUN) python -m scripts.readme_numbers
+
+readme-gif: ## Capture docs/media/demo.gif from the running console (needs: uv run --group media playwright install chromium)
+	PYTHONIOENCODING=utf-8 $(UV) run --group media python -m scripts.readme_gif
+
+grafana-shot: ## Screenshot the Grafana dashboard to docs/media/ (opens a window; you sign in)
+	PYTHONIOENCODING=utf-8 $(UV) run --group media python -m scripts.grafana_shot
