@@ -10,17 +10,17 @@
 
 from __future__ import annotations
 
-import ipaddress
 import json
 import logging
 import threading
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy import Engine, text
 
+from tenderwatch.api.access import local_only
 from tenderwatch.api.console import LABEL
 from tenderwatch.api.display import entity_label
 from tenderwatch.api.schemas import (
@@ -48,16 +48,6 @@ WATCH_CAVEAT = (
 )
 
 
-def _local_only(request: Request) -> None:
-    host = request.client.host if request.client else ""
-    try:
-        ip = ipaddress.ip_address(host)
-    except ValueError:
-        ip = None
-    if host != "testclient" and (ip is None or not (ip.is_loopback or ip.is_private)):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "local callers only")
-
-
 class JobIn(BaseModel):
     kind: str = Field("check", pattern="^(check|backfill|watch)$")
     year: int | None = None
@@ -83,7 +73,7 @@ def _iso(x: datetime | None) -> str | None:
 def live_router(db: Engine) -> APIRouter:
     r = APIRouter()
     internal = APIRouter(
-        prefix="/live", include_in_schema=False, dependencies=[Depends(_local_only)]
+        prefix="/live", include_in_schema=False, dependencies=[Depends(local_only)]
     )
     lock = threading.Lock()
 
