@@ -11,7 +11,9 @@ from tenderwatch.privacy import IDENTIFIER_PATTERN, write_reports
 ROOT = Path(__file__).resolve().parents[1]
 
 
-PUBLIC = sorted([*(ROOT / "docs").rglob("*.md"), *(ROOT / "eval" / "reports").glob("*.md")])
+PUBLIC = sorted(
+    [ROOT / "README.md", *(ROOT / "docs").rglob("*.md"), *(ROOT / "eval" / "reports").glob("*.md")]
+)
 
 
 @pytest.mark.parametrize("path", PUBLIC, ids=lambda p: p.name)
